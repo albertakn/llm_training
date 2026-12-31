@@ -31,4 +31,4 @@ Use [PyTorch Memory Viz](https://pytorch.org/memory_viz) to inspect the [trainin
 - [GPU MODE · YouTube](https://www.youtube.com/@GPUMODE)
 - [Umar Jamil · YouTube](https://www.youtube.com/@umarjamilai/videos)
 
-[Back to the syllabus](../README.md#syllabus)
+[Back to the course program](../README.md#course-program)

@@ -21,4 +21,4 @@ The default setting, `MODE = "lesson"`, runs 30 training steps. The notebook inc
 - [Let’s Verify Step by Step](https://cdn.openai.com/improving-mathematical-reasoning-with-process-supervision/Lets_Verify_Step_by_Step.pdf)
 - [Reinforcement Learning Textbook · Sergey Ivanov](https://arxiv.org/abs/2201.09746)
 
-[Back to the syllabus](../README.md#syllabus)
+[Back to the course program](../README.md#course-program)

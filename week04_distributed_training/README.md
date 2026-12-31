@@ -47,4 +47,4 @@ Repeat the last command with `--nproc-per-node=4`. Count the transfers each proc
 - [Inside TPU and GPU Clusters: The Anatomy of Collective Communication](https://www.aleksagordic.com/blog/collective-operations)
 - [PyTorch Distributed Overview](https://docs.pytorch.org/tutorials/beginner/dist_overview.html)
 
-[Back to the syllabus](../README.md#syllabus)
+[Back to the course program](../README.md#course-program)

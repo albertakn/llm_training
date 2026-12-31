@@ -40,4 +40,4 @@ This seminar builds on [sglang-showcase](https://github.com/perkyfever/sglang-sh
 - [Inside vLLM: Anatomy of a High-Throughput LLM Inference System](https://www.aleksagordic.com/blog/vllm)
 - [sgl-project/SpecForge](https://github.com/sgl-project/SpecForge)
 
-[Back to the syllabus](../README.md#syllabus)
+[Back to the course program](../README.md#course-program)

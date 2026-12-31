@@ -24,4 +24,4 @@ jupyter lab seminar.ipynb
 - [Collecting Data for LLM Pretraining · T-Bank](https://www.youtube.com/watch?v=J1BAXMGNREE)
 - [The LLM Stack: From Silicon to Agents](https://prakashkagitha.github.io/llm-stack-book/index.html)
 
-[Back to the syllabus](../README.md#syllabus)
+[Back to the course program](../README.md#course-program)

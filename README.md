@@ -2,9 +2,7 @@
 
 This repository contains lecture slides, seminar notebooks, code, and homework assignments for the LLM Training course taught at [Central University](https://cu.ru/).
 
-**This branch corresponds to the Fall 2026 edition of the course.**
-
-## Syllabus
+## Course Program
 
 | Week | Topic | Key topics | Lecture | Seminar | Homework |
 | :--: | --- | --- | --- | --- | :--: |
@@ -25,3 +23,9 @@ Each student gives one **30-minute presentation** summarizing a research paper. 
 The three homework assignments account for **60%** of the final grade (20% each). The blitz seminar presentation accounts for **40%**.
 
 **Final grade** = 0.2 × HW1 + 0.2 × HW2 + 0.2 × HW3 + 0.4 × presentation
+
+## Acknowledgments
+
+In designing the course program, we drew inspiration from [Efficient Deep Learning Systems](https://github.com/mryab/efficient-dl-systems), [The Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook), [Machine Learning Engineering Open Book](https://github.com/stas00/ml-engineering), and [LLM Scaling Week](https://llmscaling.yandex.com/en/).
+
+Many technical blog posts also shaped the course. You’ll find links to them in the **Further reading** section of each week’s README.

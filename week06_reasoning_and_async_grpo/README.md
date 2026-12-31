@@ -23,4 +23,4 @@ The Ray examples require one GPU. To rerun GRPO, use four GPUs and set `RERUN_GR
 - [Deep (Learning) Focus · Cameron R. Wolfe](https://cameronrwolfe.substack.com/archive?sort=new)
 - [Blog and Notes · Sebastian Raschka](https://sebastianraschka.com/blog/)
 
-[Back to the syllabus](../README.md#syllabus)
+[Back to the course program](../README.md#course-program)

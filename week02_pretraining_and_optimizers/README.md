@@ -23,4 +23,4 @@ jupyter lab seminar.ipynb
 - [Benchmarking Optimizers for Large Language Model Pretraining](https://arxiv.org/pdf/2509.01440)
 - [Modern LLM Notebook](https://walkinglabs.github.io/modern-llm-notebook/?lang=en)
 
-[Back to the syllabus](../README.md#syllabus)
+[Back to the course program](../README.md#course-program)
