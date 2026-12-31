@@ -1,0 +1,6 @@
+.venv/
+.upstream/
+__pycache__/
+.ipynb_checkpoints/
+slurm-*.out
+!uv.lock

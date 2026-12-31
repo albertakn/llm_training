@@ -1,0 +1,11 @@
+# Python 3.12 is recommended; use a separate environment for this seminar.
+# Match the PyTorch version and CUDA wheel used by homeworks/hw_2.
+# Install with:
+#   uv venv --python 3.12 .venv
+#   uv pip install --python .venv/bin/python -r requirements.txt \
+#     --index https://download.pytorch.org/whl/cu128
+# The node must already have a compatible NVIDIA driver. CUDA runtime and NCCL
+# are wheel dependencies; no local CUDA toolkit or extension compilation is needed.
+# torchrun, FSDP2 and distributed collectives are included in torch.
+# No external datasets, checkpoints, DeepSpeed, Transformers or verl are required.
+torch==2.11.0

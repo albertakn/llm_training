@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "mode": "separate_async",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "upstream_commit": "60b4816db71ea890d50886d07c77895456a3421a",
+  "expected_upstream_commit": "60b4816db71ea890d50886d07c77895456a3421a",
+  "revision_source": "installed_package_direct_url",
+  "execution_provenance": "real_verl",
+  "gpu_count": 4,
+  "requested_steps": 4,
+  "gpus": [
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100-SXM4-80GB"
+  ],
+  "torch": "2.14.0+cu130",
+  "python": "3.12.14",
+  "started_at": "2026-12-04T13:14:56.172445+00:00",
+  "data_origin": "synthetic arithmetic with exact integer rewards",
+  "timeline_semantics": "Observed request and controller wall-clock intervals, not CUDA kernel times",
+  "finished_at": "2026-12-04T13:18:11.808335+00:00"
+}

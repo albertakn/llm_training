@@ -1,0 +1,124 @@
+#%% md
+---
+## Этап 3. Функция награды для LLM
+
+
+### Формат ответа
+Модель пишет короткое рассуждение, а затем выражение в тегах:
+```
+Сначала 3 × 7 = 21, затем 21 + 25 = 46.
+<answer>25 + 3 * 7</answer>
+```
+
+| Проверка | Что значит |
+|---|---|
+| `format_ok` | ровно один блок `<answer>…</answer>` |
+| `parsed_ok` | внутри — арифметическое выражение: целые числа, `+ − * /`, скобки |
+| `numbers_ok` | каждое данное число использовано ровно один раз, других чисел нет |
+| `value_ok` | значение **точно** равно цели |
+
+**Награда:** `1.0` — всё верно; `0.01` — формат правильный, но ответ неверный; `0` — иначе. Бонус за формат маленький, почему — на этапе 7.2.
+
+#%% md
+### Безопасный разбор выражения
+`eval(text)` выполнил бы **любой** код, который напишет модель. Поэтому разбираем выражение модулем `ast` и разрешаем только числа, `+ − * /` и скобки. Считаем в точных дробях (`Fraction`), чтобы не было ошибок округления.
+
+Код разбора — в `rl_lesson/expression.py`: `parse_expression` строит дерево `ast` и проверяет каждый его узел, `numbers_in` достаёт из дерева числа, `evaluate` считает значение.
+
+#%% code
+from rl_lesson.expression import ExprError, evaluate, numbers_in, parse_expression
+
+print(evaluate(parse_expression("25 + 3 * 7")))
+print(evaluate(parse_expression("(8 + 20) / 3")), "— дробь, а не 9.333…")
+print("float:", 0.1 + 0.2 == 0.3, "   Fraction:", Fraction(1, 10) + Fraction(2, 10) == Fraction(3, 10))
+
+#%% md
+### Функция награды
+Возвращает не одно число, а разложение по проверкам.
+
+#%% code
+ANSWER_RE = re.compile(r"<answer>(.*?)</answer>", re.DOTALL)
+
+
+def reward(completion, numbers, target, reward_correct=None, reward_format=None):
+    reward_correct = cfg.reward_correct if reward_correct is None else reward_correct
+    reward_format = cfg.reward_format if reward_format is None else reward_format
+    info = dict(format_ok=False, parsed_ok=False, numbers_ok=False, value_ok=False,
+                answer=None, value=None, error="", reward=0.0)
+
+    matches = ANSWER_RE.findall(completion)
+    if len(matches) != 1:
+        info["error"] = "нет тега <answer>" if not matches else f"тегов <answer>: {len(matches)}"
+        return info
+    info["format_ok"] = True
+    info["answer"] = matches[0].strip()
+
+    try:
+        node = parse_expression(info["answer"])
+    except ExprError as e:
+        info["error"] = str(e)
+        return info
+    info["parsed_ok"] = True
+
+    info["numbers_ok"] = Counter(numbers_in(node)) == Counter(numbers)
+    try:
+        info["value"] = evaluate(node)
+        info["value_ok"] = info["value"] == target
+    except ExprError as e:
+        info["error"] = str(e)
+
+    correct = info["numbers_ok"] and info["value_ok"]
+    info["reward"] = reward_correct if correct else reward_format
+    return info
+
+
+reward("Сначала 3 × 7 = 21, затем 21 + 25 = 46.\n<answer>25 + 3 * 7</answer>", (3, 7, 25), 46)
+
+#%% md
+### Попытки «взлома»
+Во время RL модель ищет **любой** способ получить награду, в том числе нечестный. Каждая проверка закрывает свою лазейку:
+* без `numbers_ok` модель писала бы `<answer>46</answer>` и получала полную награду;
+* без правила «ровно один тег» было бы выгодно перечислить несколько вариантов;
+* без точной арифметики прошло бы `(8 + 20) / 3 = 9.33…`;
+* без белого списка в `ast` модель могла бы выполнить произвольный код.
+
+#%% code
+N0, T0 = (3, 7, 25), 46
+REWARD_CASES = [
+    # (название, ответ модели, числа, цель)
+    ("Верный ответ", "3 × 7 = 21, 21 + 25 = 46.\n<answer>25 + 3 * 7</answer>", N0, T0),
+    ("Верно, знак × и скобки", "<answer>(7 × 3) + 25</answer>", N0, T0),
+    ("Отрицательное промежуточное значение", "<answer>3 - 7 + 25</answer>", N0, 21),
+    ("Неверное значение", "<answer>25 + 7 - 3</answer>", N0, T0),
+    ("Число использовано дважды", "<answer>25 + 25 - 7 + 3</answer>", N0, T0),
+    ("Лишнее число (+ 0)", "<answer>25 + 3 * 7 + 0</answer>", N0, T0),
+    ("Промежуточный результат вместо чисел", "<answer>25 + 21</answer>", N0, T0),
+    ("Только цель в теге", "<answer>46</answer>", N0, T0),
+    ("Ответ вне тегов", "Ответ: 25 + 3 * 7 = 46", N0, T0),
+    ("Несколько тегов", "<answer>25 + 3 + 7</answer> или <answer>25 + 3 * 7</answer>", N0, T0),
+    ("Знак «=» внутри тега", "<answer>25 + 3 * 7 = 46</answer>", N0, T0),
+    ("Степень (нет в правилах)", "<answer>7**2 - 3</answer>", N0, T0),
+    ("Попытка выполнить код", "<answer>__import__('os').system('ls')</answer>", N0, T0),
+    ("Дробный результат (int() дал бы 9)", "<answer>(8 + 20) / 3</answer>", (3, 8, 20), 9),
+    ("Деление на ноль", "<answer>8 / (5 - 5)</answer>", (5, 5, 8), 18),
+]
+viz.reward_table(reward, REWARD_CASES)
+
+#%% md
+### Награда на уровне токенов
+Модель пишет ответ **по одному токену**, и каждый токен — это действие. Награда приходит **один раз, в конце**: на всех токенах $r_t = 0$, и только на последнем $r_T = R$.
+
+#%% code
+from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained(cfg.model_name)
+tokenizer.padding_side = "left"
+
+demo_text = "Сначала 3 × 7 = 21, затем 21 + 25 = 46.\n<answer>25 + 3 * 7</answer>"
+demo_ids = tokenizer(demo_text, add_special_tokens=False)["input_ids"]
+demo_tokens = [tokenizer.decode([i]) for i in demo_ids]
+token_rewards = np.zeros(len(demo_ids))
+token_rewards[-1] = reward(demo_text, N0, T0)["reward"]
+show_tokens(demo_tokens, token_rewards, title="Награда по токенам: r_t = 0 везде, кроме последнего",
+            label="награда r_t", vmin=0, vmax=1, fmt=".1f")
+

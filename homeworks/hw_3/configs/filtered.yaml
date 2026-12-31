@@ -1,0 +1,9 @@
+defaults:
+  - async
+  - _self_
+
+trainer:
+  v1:
+    sampler:
+      sampler_kwargs:
+        max_stale_fraction: 0.5

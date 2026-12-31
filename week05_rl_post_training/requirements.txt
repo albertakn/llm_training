@@ -1,0 +1,21 @@
+# Зависимости rl_countdown_lesson.ipynb.
+# PyTorch ставится отдельно (см. setup_env.sh), чтобы подобрать сборку под драйвер CUDA.
+# Проверено на: torch 2.15, transformers 5.22, trl 1.17, accelerate 1.15, Python 3.13.
+
+# модель и обучение
+transformers>=4.51,<6     # Qwen3 появился в 4.51
+accelerate>=1.0
+trl>=1.17,<2              # нужен только для бонуса (этап 11); API GRPOConfig часто меняется, проверено на 1.17
+datasets>=3.0
+huggingface_hub
+
+# данные и графики
+numpy
+pandas
+matplotlib
+networkx
+
+# Jupyter
+jupyterlab
+ipykernel
+nbconvert                 # прогон ноутбука из командной строки

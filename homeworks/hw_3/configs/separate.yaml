@@ -1,0 +1,26 @@
+defaults:
+  - async
+  - _self_
+
+trainer:
+  n_gpus_per_node: ???
+  v1:
+    trainer_mode: ???
+    separate_async:
+      parameter_sync_step: 1
+      num_warmup_batches: 1
+      hybrid_rollout:
+        enable_switch: ???
+
+actor_rollout_ref:
+  actor:
+    fsdp_config:
+      fsdp_size: ???
+  ref:
+    fsdp_config:
+      fsdp_size: ???
+  rollout:
+    nnodes: ???
+    n_gpus_per_node: ???
+    checkpoint_engine:
+      backend: ???

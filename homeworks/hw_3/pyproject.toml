@@ -1,0 +1,44 @@
+[project]
+name = "async-grpo"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.14.0",
+    "vllm==0.34.0",
+    "transformers==5.18.0",
+    "transferqueue==0.1.12",
+    "ray[default]==2.60.1",
+    "cupy-cuda13x==14.0.1",
+    "datasets==5.2.0",
+    "numpy==2.3.5",
+    "tensordict==0.10.0",
+    "accelerate", "codetiming", "dill", "hydra-core", "pandas", "peft",
+    "pyarrow>=19", "pybind11", "pylatexenc", "torchdata", "wandb",
+    "packaging", "tensorboard", "pyzmq", "msgspec", "mathruler",
+    "huggingface-hub", "matplotlib>=3.9,<4", "pytest", "pytest-asyncio",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not bonus'"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["bonus: separate GPU configuration"]
+# The CPU tests import verl without starting CUDA or optional training backends.
+filterwarnings = [
+    "ignore:.* engine is not available:UserWarning:verl.workers.engine",
+    "ignore:CUDA initialization.*driver on your system is too old:UserWarning:torch.cuda",
+    "ignore:Ray state API is no longer experimental:DeprecationWarning:ray.util.state.util",
+]

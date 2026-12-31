@@ -1,0 +1,9 @@
+torch>=2.3
+datasets>=3
+tokenizers
+numpy
+scipy
+pandas
+matplotlib
+jupyterlab>=4,<5
+ipykernel

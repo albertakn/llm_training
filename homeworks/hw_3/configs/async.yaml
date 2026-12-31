@@ -1,0 +1,19 @@
+defaults:
+  - sync
+  - _self_
+
+trainer:
+  v1:
+    trainer_mode: colocate_async
+    colocate_async:
+      num_warmup_batches: 1
+    sampler:
+      max_off_policy_threshold: 8
+      max_off_policy_strategy: drop
+      custom_sampler:
+        path: pkg://exercises.sampler
+        name: TokenReplayBuffer
+      sampler_kwargs:
+        group_size: ${actor_rollout_ref.rollout.n}
+        poll_interval: ${trainer.v1.sampler.poll_interval}
+        max_stale_fraction: null
